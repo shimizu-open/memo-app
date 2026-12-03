@@ -6,13 +6,10 @@
 
   @forelse ($memos as $memo)
     <div class="card {{ $memo->is_pinned ? 'pinned' : '' }}">
-      <form class="pin-form" method="POST" action="{{ route('memos.pin', $memo) }}">
-        @csrf
-        @method('PATCH')
-        <button class="pin-btn" type="submit" title="{{ $memo->is_pinned ? 'ピン留めを外す' : 'ピン留めする' }}">📌</button>
-      </form>
       <h3>
+        @if ($memo->is_pinned) 📌 @endif
         <a href="{{ route('memos.show', $memo) }}">{{ $memo->title }}</a>
+        @if ($memo->image_path) 🖼 @endif
       </h3>
       <p>{{ Str::limit($memo->body, 60) }}</p>
       <p>

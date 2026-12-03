@@ -39,6 +39,20 @@
   </label>
 @endforeach
 
+{{-- 画像（S3） --}}
+<label>画像（jpg・png・webp、5MB まで）</label>
+@if (isset($memo) && $memo->image_path)
+  <p>
+    <img src="{{ Storage::temporaryUrl($memo->image_path, now()->addMinutes(5)) }}" alt="" style="max-width:240px; border-radius:8px">
+    <br>
+    <label style="display:inline; font-weight:normal">
+      <input type="checkbox" name="remove_image" value="1" style="width:auto" @checked(old('remove_image'))> 画像を外す
+    </label>
+  </p>
+@endif
+<input type="file" name="image" accept="image/jpeg,image/png,image/webp">
+@error('image') <p class="error">{{ $message }}</p> @enderror
+
 <p style="margin-top:16px">
   <button class="btn" type="submit">{{ $submitLabel }}</button>
   <a href="{{ route('memos.index') }}">キャンセル</a>

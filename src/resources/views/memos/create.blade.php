@@ -4,7 +4,7 @@
 @section('content')
   <h2>新しいメモ</h2>
 
-  <form method="POST" action="{{ route('memos.store') }}">
+  <form method="POST" action="{{ route('memos.store') }}" enctype="multipart/form-data">
     @csrf
     @include('memos._form', ['submitLabel' => '保存する'])
   </form>

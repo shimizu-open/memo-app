@@ -5,6 +5,10 @@
   <div class="card {{ $memo->is_pinned ? 'pinned' : '' }}">
     <h2>{{ $memo->title }}</h2>
     <p style="white-space: pre-wrap">{{ $memo->body }}</p>
+    @if ($memo->image_path)
+      {{-- 5分だけ有効な、署名付きの URL で見せる --}}
+      <p><img src="{{ Storage::temporaryUrl($memo->image_path, now()->addMinutes(5)) }}" alt="" style="max-width:100%; border-radius:8px"></p>
+    @endif
     <p>
       @forelse ($memo->tags as $tag)
         <span style="background:#eef2ff; color:#3730a3; padding:2px 8px; border-radius:999px; font-size:12px">#{{ $tag->name }}</span>
