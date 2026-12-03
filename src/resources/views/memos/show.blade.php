@@ -31,12 +31,21 @@
     <a href="{{ route('memos.index') }}">一覧に戻る</a>
   </div>
 
+  {{-- メール（SES） --}}
+  <form method="POST" action="{{ route('memos.mail', $memo) }}" style="margin-top:12px">
+    @csrf
+    <button type="submit">📧 このメモを自分にメールで送る</button>
+  </form>
+
   {{-- リマインダー（1対1） --}}
   <h3>リマインダー</h3>
 
   @if ($memo->reminder)
     <p>
       ⏰ {{ $memo->reminder->remind_at->format('Y-m-d H:i') }}
+      @if ($memo->reminder->notified_at)
+        （{{ $memo->reminder->notified_at->format('m/d H:i') }} にメールで送りました）
+      @endif
       <form method="POST" action="{{ route('memos.reminder.destroy', $memo) }}" style="display:inline">
         @csrf
         @method('DELETE')

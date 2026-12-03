@@ -14,7 +14,8 @@ class ReminderController extends Controller
             'remind_at' => 'required|date',
         ]);
 
-        $memo->reminder()->updateOrCreate([], $validated);
+        // 時刻を変えたら、もう一度送れるように「送ったしるし」を消しておく
+        $memo->reminder()->updateOrCreate([], $validated + ['notified_at' => null]);
 
         return redirect()
             ->route('memos.show', $memo)

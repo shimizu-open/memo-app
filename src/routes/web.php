@@ -3,6 +3,7 @@
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\MemoController;
 use App\Http\Controllers\ReminderController;
+use App\Http\Controllers\MemoMailController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', fn () => redirect()->route('memos.index'));
@@ -22,3 +23,8 @@ Route::delete('/memos/{memo}/reminder', [ReminderController::class, 'destroy'])-
 
 // どのサーバーが返事をしたか（冗長化の実験用。文字だけを返す）
 Route::get('/server', fn () => response(config('server.label')."\n")->header('Content-Type', 'text/plain; charset=UTF-8'));
+
+// メモを自分にメールで送る（1分に3回まで）
+Route::post('/memos/{memo}/mail', [MemoMailController::class, 'store'])
+    ->middleware('throttle:3,1')
+    ->name('memos.mail');

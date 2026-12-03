@@ -23,6 +23,26 @@ services:
     restart: unless-stopped
     networks: [memo-net]
 
+  scheduler:
+    build: ./infra/php
+    user: "1000:1000"
+    command: php artisan schedule:work
+    volumes:
+      - ./src:/data
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [memo-net]
+
+  mailpit:
+    image: axllent/mailpit:v1.31
+    profiles: ["dev"]
+    ports:
+      - "127.0.0.1:8025:8025"
+    restart: unless-stopped
+    networks: [memo-net]
+
   db:
     build: ./infra/mysql
     ports:
